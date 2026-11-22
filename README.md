@@ -5,7 +5,7 @@ preventing drift between them. It complements the lab-notebook plugin: the
 notebook records what happened, and this plugin fixes in advance what an
 experiment is.
 
-Status: design stage. No plugin code yet.
+Status: 0.1.0, untried on a real experiment.
 
 ## The problem
 
@@ -20,7 +20,8 @@ observational one and finds ten.
 
 Each experiment gets its own directory holding an `EXPERIMENT.md`, written before
 the first run. Sections 1–7 freeze at the first run, and later changes go into an
-append-only amendments table. The template is at `templates/EXPERIMENT.md`:
+append-only amendments table. The template is at
+`skills/experiment/templates/EXPERIMENT.md`:
 
 1. Summary: the question, and the result that would refute the hypothesis
 2. Population: the fixtures, with content hashes and ground-truth kind, and the
@@ -42,16 +43,52 @@ The additions to sections 2–5, 7 and 8 come from the github-public-check audit
 an observational series: repos instead of fixtures, collected data instead of
 runs, and conclusions shipped as plugin checks.
 
+## Layout of an experiment
+
+`<project-root>/experiments/<YYYY-MM-DD>-<slug>/`:
+
+| path | contents |
+|---|---|
+| `EXPERIMENT.md` | the definition; sections 1-7 frozen at the first run |
+| `ledger.jsonl` | append-only hash chain of freeze, run, score, amend and close records, written only by the script |
+| `runs/<NNNN>/` | raw output of each run, cited by its ledger record |
+
+`scripts/experiment.py` scaffolds the directory, refuses to freeze while any
+field in sections 1-7 is undecided, appends ledger records, and reports drift:
+frozen sections edited without an amendment, runs whose held-fixed values or
+commit differ from their arm, figures that pool such runs or cite a scorer or
+key version their runs were not scored under, and a rewritten ledger.
+`skills/experiment/references/checks.md` lists every finding.
+
+## Install
+
+```
+make install
+```
+
+Adds this checkout as the `experiment-marketplace` marketplace and reinstalls
+`experiment` from it. The installed plugin is a copy under
+`~/.claude/plugins/cache/`, so rerun after changing the skill. `make test` runs
+the offline tests; `make validate` runs `claude plugin validate`.
+
+## Use
+
+| Say | Get |
+|---|---|
+| "design an experiment: does deleting the checklist lower recall?" | `experiments/<date>-checklist-ablation/EXPERIMENT.md`, then a section-by-section consultation until every field is decided |
+| "log this run" | a ledger record with the run's actual commit and held-fixed values, and a warning if it belongs to no arm |
+| "rescore with the new scorer" | an amendment, appended scores, and every figure computed under the old scorer flagged |
+| "what did the experiment find?" | `check` first, then section 8 |
+
 ## Files
 
 | path | contents |
 |---|---|
-| `templates/EXPERIMENT.md` | experiment definition template |
+| `skills/experiment/SKILL.md` | the registrar: consultation, logging, amendment and resume rules |
+| `skills/experiment/templates/EXPERIMENT.md` | experiment definition template |
+| `skills/experiment/scripts/experiment.py` | scaffold, freeze, ledger and drift checks (stdlib) |
+| `skills/experiment/references/checks.md` | what each finding means; ledger record format |
+| `tests/` | script, template and packaging tests |
 | `crosscheck-drift-report.local.md` | drift audit that motivates the template's fields (local, gitignored) |
-| `github-public-check-drift-report.local.md` | drift audit of an observational series; motivates the GPC-cited fields (local, gitignored) |
+| `github-public-check-drift-report.local.md` | drift audit of an observational series; motivates the observational fields (local, gitignored) |
 | [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md) | experiment design texts behind the template |
-
-## Open
-
-- Naming convention for experiment directories
-- Where run logs live

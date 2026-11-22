@@ -1,0 +1,20 @@
+{
+  "name": "experiment-marketplace",
+  "owner": {
+    "name": "Aaron Alpar",
+    "email": "aaron.alpar@gmail.com"
+  },
+  "metadata": {
+    "description": "Experiment design and drift checks for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "experiment",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Experiment definitions that hold across sessions: a design consultation that ends in a frozen EXPERIMENT.md, an append-only run ledger, and drift checks that catch pooled arms, changed instruments and unamended edits",
+      "category": "workflow",
+      "keywords": ["experiment", "eval", "drift", "preregistration", "ledger"]
+    }
+  ]
+}

@@ -5,11 +5,11 @@ Sections 1-7 are frozen once the first run starts. Changing any of them later
 goes in Amendments (section 9), never as an edit in place. A change to the
 question, the population, the key or the primary measure starts a new
 experiment, not an amendment.
-Bare F-numbers and quoted Boundaries items cite ../crosscheck-drift-report.local.md;
-"GPC F" numbers cite ../github-public-check-drift-report.local.md.
+Write "none" or "n/a" for a field that does not apply; a blank field is
+undecided, and the first run is refused while any field is undecided.
 -->
 
-Status: draft | running | closed
+Status: draft
 Opened: <YYYY-MM-DD>
 Frozen at: <YYYY-MM-DD HH:MM UTC, time of the first run>
 
@@ -21,23 +21,22 @@ Hypothesis and the result that would refute it:
 
 ## 2. Population
 
-What the results are claimed to generalize to, and what was actually sampled.
+What the results are claimed to generalize to, and what was actually sampled:
 
 Selection rule (how units entered the sample):
 
 Does the selection rule correlate with the outcome? If so, which conclusions it
 conditions:
 
-<!-- GPC F7: both pools were drawn by stars, then used to study attention and
-adoption. Every gap between them was conditioned on the star split. -->
+<!-- Two pools drawn by stars, then used to study attention and adoption: every
+gap between them was conditioned on the star split. -->
 
 | fixture | content hash | ground truth kind |
 |---|---|---|
 | <name> | <hash of the tree under review> | synthetic plants / harvested / none |
 
-<!-- Boundaries "recall means four things": "recall" on synthetic plants,
-harvested plants and an empty key are different measures. Never pool figures
-across ground-truth kinds. -->
+<!-- "Recall" on synthetic plants, harvested plants and an empty key are
+different measures. Never pool figures across ground-truth kinds. -->
 
 ## 3. Treatment contrast
 
@@ -50,26 +49,25 @@ Held fixed across all arms (a run whose values differ belongs to no arm):
 
 | field | value |
 |---|---|
-| harness commit | |
-| model | |
-| configuration (lenses, mode, flags) | |
-| key version | (section 4) |
-| scorer version | (section 5) |
+| harness commit | <commit> |
+| model | <model id> |
+| configuration (lenses, mode, flags) | <value> |
+| key version | <hash, as in section 4> |
+| scorer version | <commit, as in section 5> |
 | shared rules and filters (matching, exclusion) | <name @ commit> |
 
 Consumers of each shared rule (every script or table that applies it):
 
 | rule | consumer | at version |
 |---|---|---|
+| <rule> | <script or table> | <commit> |
 
-<!-- F5: a figure pooled over runs from different commits measures no single
-treatment. Identify arms by commit: not a version label, not a free-text note,
-not a working-tree edit (Boundaries "version is not a discriminator": 0.3.0
-spanned 10 commits; "arm identity is free text": ablation arms existed only as
-an optional meta line).
-GPC F6: when a rule changes, each consumer moves to it or is listed here as
-frozen at the old version. One consumer kept an old press filter so a table
-would not move. -->
+<!-- A figure pooled over runs from different commits measures no single
+treatment. Identify arms by commit: not a version label (one version spanned
+10 commits), not a free-text note, not a working-tree edit (arms that existed
+only as an optional meta line).
+When a rule changes, each consumer moves to it or is listed here as frozen at
+the old version. One consumer kept an old filter so a table would not move. -->
 
 ## 4. Ground truth
 
@@ -81,13 +79,12 @@ Provenance of every row:
 |---|---|---|---|
 | <id> | planted / harvested from run <NNNN> / adjudicated by <method> | no / yes, runs <list> | <who>, <none / which> |
 
-<!-- F1, F2: rows harvested from the system under test, or matchers fitted to
-its output, bias every figure computed on the runs they came from. Mark them;
+<!-- Rows harvested from the system under test, or matchers fitted to its
+output, bias every figure computed on the runs they came from. Mark them;
 report figures on held-out runs separately. Any key change is a new version,
 and comparisons stay within one version.
-GPC F4: the same holds for pools and classifications. A title classification
-written by a judge who knew where the hits were cannot be validated by
-recovering those hits. -->
+The same holds for pools and classifications: a classification written by a
+judge who knew where the hits were cannot be validated by recovering them. -->
 
 ## 5. Measures
 
@@ -110,18 +107,18 @@ Secondary measures (reported, never used to decide):
 
 Statistical test, α, and the planned comparison:
 
-<!-- F6: if hand and scorer counts disagree, the primary instrument decides.
-Do not choose the instrument after seeing which shows the larger effect.
-Name the plants or items a test covers before the runs; never select them
-afterwards.
-F3b: a new scorer version reopens every decision scored with the old one.
-Rescore those runs and record the outcome in Amendments.
-GPC F5: a change of coder, coder pair or prompt is a new instrument version.
-Agreement between two copies of one model with one prompt is not comparable
-with agreement between that model and a human.
-GPC F2: a selection that flips with the seed is not a result.
-GPC F3, GPC F8: a predictor read after the outcome (148 of 243 events), or a
-covariate fetched after it, measures no prediction. -->
+<!-- If hand and scorer counts disagree, the primary instrument decides. Do
+not choose the instrument after seeing which shows the larger effect, and do
+not let the author of an intervention hand-count its effect. Name the items a
+test covers before the runs; never select them afterwards.
+A new scorer version reopens every decision scored with the old one. Rescore
+those runs and record the outcome in Amendments.
+A change of coder, coder pair or prompt is a new instrument version. Agreement
+between two copies of one model with one prompt is not comparable with
+agreement between that model and a human.
+A selection that flips with the seed is not a result.
+A predictor read after the outcome, or a covariate fetched after it, measures
+no prediction. -->
 
 ## 6. Sample collection
 
@@ -129,11 +126,12 @@ covariate fetched after it, measures no prediction. -->
 - Order: interleaved / randomized / blocked
 - Isolation: what the system under test can reach, and how it was checked
   that it could not read the key or scorer:
-- Ledger: <path>. Append-only: a rescore appends a new record carrying the
-  scorer version; it never overwrites an earlier one.
+- Ledger: ledger.jsonl in this directory, written only by the plugin's
+  script. Append-only: a rescore appends a new record carrying the scorer
+  version; it never overwrites an earlier one.
 
-<!-- F7: overwritten score files lost the numbers that decisions were made on.
-F8: the key sat three directories above a path the model was told about. -->
+<!-- Overwritten score files lost the numbers that decisions were made on.
+A key sat three directories above a path the model was told about. -->
 
 ## 7. Gates
 
@@ -141,9 +139,9 @@ F8: the key sat three directories above a path the model was told about. -->
 |---|---|---|---|
 | <commit> | <measure, from section 5> | <value> | reject / amendment required |
 
-<!-- F3, F4: decide the disposition on failure before the runs. A replacement
-metric chosen after a failure is a new experiment, not a pass. A gate at
-ceiling cannot show improvement; check headroom on the control first. -->
+<!-- Decide the disposition on failure before the runs. A replacement metric
+chosen after a failure is a new experiment, not a pass. A gate at ceiling
+cannot show improvement; check headroom on the control first. -->
 
 Derived artifacts (checks, recommendations or defaults shipped from the results):
 
@@ -151,13 +149,13 @@ Derived artifacts (checks, recommendations or defaults shipped from the results)
 |---|---|---|---|
 | <name> | <rule> | yes / no | yes / no, held-out set <which> |
 
-<!-- GPC F1, GPC F2: plugin checks were picked from a results table, by hand and
-then by a rule written after the intervals were seen, and shipped beside the
-numbers that selected them. -->
+<!-- Checks were picked from a results table, by hand and then by a rule
+written after the intervals were seen, and shipped beside the numbers that
+selected them. -->
 
 ## 8. Results
 
-One row per reported figure.
+One row per reported figure. `runs` lists ledger run ids (`0001-0003, 0007`).
 
 | figure | value | runs | same section-3 values? | key version | scorer version | seed |
 |---|---|---|---|---|---|---|

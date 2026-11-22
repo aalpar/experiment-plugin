@@ -1,6 +1,6 @@
 # Bibliography
 
-Texts on experiment design behind `templates/EXPERIMENT.md`. Each note says
+Texts on experiment design behind `skills/experiment/templates/EXPERIMENT.md`. Each note says
 what the text is used for here; F-numbers refer to `crosscheck-drift-report.local.md`.
 
 ## Design of experiments

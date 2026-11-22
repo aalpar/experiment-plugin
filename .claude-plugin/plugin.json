@@ -1,0 +1,11 @@
+{
+  "name": "experiment",
+  "description": "Experiment definitions that hold across sessions: a design consultation that ends in a frozen EXPERIMENT.md, an append-only run ledger, and drift checks that catch pooled arms, changed instruments and unamended edits",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aaron Alpar",
+    "email": "aaron.alpar@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["experiment", "eval", "drift", "preregistration", "ledger", "research"]
+}
