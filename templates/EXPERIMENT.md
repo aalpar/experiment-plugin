@@ -5,7 +5,7 @@ Sections 1-7 are frozen once the first run starts. Changing any of them later
 goes in Amendments (section 9), never as an edit in place. A change to the
 question, the population, the key or the primary measure starts a new
 experiment, not an amendment.
-F-numbers cite ../crosscheck-drift-report.md.
+F-numbers and quoted Boundaries items cite ../crosscheck-drift-report.md.
 -->
 
 Status: draft | running | closed
@@ -26,8 +26,9 @@ What the results are claimed to generalize to, and what was actually sampled.
 |---|---|---|
 | <name> | <hash of the tree under review> | synthetic plants / harvested / none |
 
-<!-- F5, F6 boundary: "recall" on synthetic plants, harvested plants and an
-empty key are different measures. Never pool figures across ground-truth kinds. -->
+<!-- Boundaries "recall means four things": "recall" on synthetic plants,
+harvested plants and an empty key are different measures. Never pool figures
+across ground-truth kinds. -->
 
 ## 3. Treatment contrast
 
@@ -46,9 +47,11 @@ Held fixed across all arms (a run whose values differ belongs to no arm):
 | key version | (section 4) |
 | scorer version | (section 5) |
 
-<!-- F5: identify arms by commit. Not a version label, not a free-text note,
-not a working-tree edit (version 0.3.0 spanned 10 commits; ablation arms
-existed only as an optional meta line). -->
+<!-- F5: a figure pooled over runs from different commits measures no single
+treatment. Identify arms by commit: not a version label, not a free-text note,
+not a working-tree edit (Boundaries "version is not a discriminator": 0.3.0
+spanned 10 commits; "arm identity is free text": ablation arms existed only as
+an optional meta line). -->
 
 ## 4. Ground truth
 
@@ -79,7 +82,9 @@ Statistical test, α, and the planned comparison:
 <!-- F6: if hand and scorer counts disagree, the primary instrument decides.
 Do not choose the instrument after seeing which shows the larger effect.
 Name the plants or items a test covers before the runs; never select them
-afterwards. -->
+afterwards.
+F3b: a new scorer version reopens every decision scored with the old one.
+Rescore those runs and record the outcome in Amendments. -->
 
 ## 6. Sample collection
 
