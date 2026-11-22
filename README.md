@@ -37,6 +37,7 @@ append-only amendments table. The template is at `templates/EXPERIMENT.md`:
 |---|---|
 | `templates/EXPERIMENT.md` | experiment definition template |
 | `crosscheck-drift-report.md` | drift audit that motivates the template's fields |
+| [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md) | experiment design texts behind the template |
 
 ## Open
 
