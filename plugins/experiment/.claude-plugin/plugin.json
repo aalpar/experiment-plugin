@@ -7,5 +7,13 @@
     "email": "aaron.alpar@gmail.com"
   },
   "license": "MIT",
-  "keywords": ["experiment", "eval", "drift", "preregistration", "ledger", "research"]
+  "icon": "./assets/icon.png",
+  "keywords": [
+    "experiment",
+    "eval",
+    "drift",
+    "preregistration",
+    "ledger",
+    "research"
+  ]
 }

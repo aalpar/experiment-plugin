@@ -1,12 +1,13 @@
-# experiment plugin. Nothing to build: the plugin is markdown plus one stdlib
-# Python script, installed as files.
+# experiment plugin. Nothing to build: the plugin (plugins/experiment/) is
+# markdown, a hooks file and one stdlib Python script, installed as files.
 
 PYTHON  ?= python3
 CLAUDE  ?= claude
 PLUGIN  := experiment@experiment-marketplace
+RUNS    ?= 3
 
 .DEFAULT_GOAL := help
-.PHONY: help test validate install all clean
+.PHONY: help test validate eval install all clean
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -15,10 +16,15 @@ help: ## Show this help
 test: ## Script and template tests (offline)
 	$(PYTHON) -m unittest discover -s tests
 
-validate: ## Manifests, skill frontmatter and layout (claude plugin validate)
-	$(CLAUDE) plugin validate .
+validate: ## Marketplace and plugin manifests, skill, hooks (claude plugin validate)
+	$(CLAUDE) plugin validate --strict .claude-plugin/marketplace.json
+	$(CLAUDE) plugin validate --strict plugins/experiment
 
-install: ## Reinstall from this checkout (the installed copy is a cache, not a link)
+eval: ## Model evals in plugins/experiment/evals: spends tokens (RUNS=$(RUNS), plus a no-plugin arm)
+	$(CLAUDE) plugin eval plugins/experiment --runs $(RUNS) --scaffold --trust-plugin \
+	  --no-publish --allow-tools Bash Edit Write
+
+install: clean ## Reinstall from this checkout (the installed copy is a cache, not a link)
 	$(CLAUDE) plugin marketplace add "$(CURDIR)" >/dev/null 2>&1 || $(CLAUDE) plugin marketplace update experiment-marketplace
 	-$(CLAUDE) plugin uninstall $(PLUGIN)
 	$(CLAUDE) plugin install $(PLUGIN)

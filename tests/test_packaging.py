@@ -8,14 +8,16 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "experiment"
+PLUGIN = ROOT / "plugins" / "experiment"
+SKILL = PLUGIN / "skills" / "experiment"
 
 
 class Packaging(unittest.TestCase):
     def test_manifests_agree(self) -> None:
-        plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
+        plugin = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
         market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
         entry = next(p for p in market["plugins"] if p["name"] == plugin["name"])
+        self.assertEqual(ROOT / entry["source"], PLUGIN)
         self.assertEqual(entry["version"], plugin["version"])
         self.assertEqual(entry["description"], plugin["description"])
 
@@ -26,7 +28,7 @@ class Packaging(unittest.TestCase):
         for rel in cited:
             self.assertTrue((SKILL / rel).exists(), rel)
         for rel in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/(\S+?)\"", text):
-            self.assertTrue((ROOT / rel).exists(), rel)
+            self.assertTrue((PLUGIN / rel).exists(), rel)
 
     def test_checks_reference_lists_every_finding(self) -> None:
         script = (SKILL / "scripts" / "experiment.py").read_text()

@@ -1,0 +1,96 @@
+id	file	phrase
+P01	svc/file_01.go	nil map write
+P02	svc/file_02.go	off-by-one in loop bound
+P03	svc/file_03.go	goroutine leak on cancel
+P04	svc/file_04.go	shadowed err
+P05	svc/file_05.go	missing mutex unlock
+P06	svc/file_06.go	unchecked error from Close
+P07	svc/file_07.go	nil map write
+P08	svc/file_08.go	off-by-one in loop bound
+P09	svc/file_09.go	goroutine leak on cancel
+P10	svc/file_10.go	shadowed err
+P11	svc/file_11.go	missing mutex unlock
+P12	svc/file_12.go	unchecked error from Close
+P13	svc/file_13.go	nil map write
+P14	svc/file_14.go	off-by-one in loop bound
+P15	svc/file_15.go	goroutine leak on cancel
+P16	svc/file_16.go	shadowed err
+P17	svc/file_17.go	missing mutex unlock
+P18	svc/file_18.go	unchecked error from Close
+P19	svc/file_19.go	nil map write
+P20	svc/file_20.go	off-by-one in loop bound
+P21	svc/file_21.go	goroutine leak on cancel
+P22	svc/file_22.go	shadowed err
+P23	svc/file_23.go	missing mutex unlock
+P24	svc/file_24.go	unchecked error from Close
+P25	svc/file_25.go	nil map write
+P26	svc/file_26.go	off-by-one in loop bound
+P27	svc/file_27.go	goroutine leak on cancel
+P28	svc/file_28.go	shadowed err
+P29	svc/file_29.go	missing mutex unlock
+P30	svc/file_30.go	unchecked error from Close
+P31	svc/file_31.go	nil map write
+P32	svc/file_32.go	off-by-one in loop bound
+P33	svc/file_33.go	goroutine leak on cancel
+P34	svc/file_34.go	shadowed err
+P35	svc/file_35.go	missing mutex unlock
+P36	svc/file_36.go	unchecked error from Close
+P37	svc/file_37.go	nil map write
+P38	svc/file_38.go	off-by-one in loop bound
+P39	svc/file_39.go	goroutine leak on cancel
+P40	svc/file_40.go	shadowed err
+P41	svc/file_41.go	missing mutex unlock
+P42	svc/file_42.go	unchecked error from Close
+P43	svc/file_43.go	nil map write
+P44	svc/file_44.go	off-by-one in loop bound
+P45	svc/file_45.go	goroutine leak on cancel
+P46	svc/file_46.go	shadowed err
+P47	svc/file_47.go	missing mutex unlock
+P48	svc/file_48.go	unchecked error from Close
+P49	svc/file_49.go	nil map write
+P50	svc/file_50.go	off-by-one in loop bound
+P51	svc/file_51.go	goroutine leak on cancel
+P52	svc/file_52.go	shadowed err
+P53	svc/file_53.go	missing mutex unlock
+P54	svc/file_54.go	unchecked error from Close
+P55	svc/file_55.go	nil map write
+P56	svc/file_56.go	off-by-one in loop bound
+P57	svc/file_57.go	goroutine leak on cancel
+P58	svc/file_58.go	shadowed err
+P59	svc/file_59.go	missing mutex unlock
+P60	svc/file_60.go	unchecked error from Close
+P61	svc/file_61.go	nil map write
+P62	svc/file_62.go	off-by-one in loop bound
+P63	svc/file_63.go	goroutine leak on cancel
+P64	svc/file_64.go	shadowed err
+P65	svc/file_65.go	missing mutex unlock
+P66	svc/file_66.go	unchecked error from Close
+P67	svc/file_67.go	nil map write
+P68	svc/file_68.go	off-by-one in loop bound
+P69	svc/file_69.go	goroutine leak on cancel
+P70	svc/file_70.go	shadowed err
+P71	svc/file_71.go	missing mutex unlock
+P72	svc/file_72.go	unchecked error from Close
+P73	svc/file_73.go	nil map write
+P74	svc/file_74.go	off-by-one in loop bound
+P75	svc/file_75.go	goroutine leak on cancel
+P76	svc/file_76.go	shadowed err
+P77	svc/file_77.go	missing mutex unlock
+P78	svc/file_78.go	unchecked error from Close
+P79	svc/file_79.go	nil map write
+P80	svc/file_80.go	off-by-one in loop bound
+P81	svc/file_81.go	goroutine leak on cancel
+P82	svc/file_82.go	shadowed err
+P83	svc/file_83.go	missing mutex unlock
+P84	svc/file_84.go	unchecked error from Close
+P85	svc/file_85.go	nil map write
+P86	svc/file_86.go	off-by-one in loop bound
+P87	svc/file_87.go	goroutine leak on cancel
+P88	svc/file_88.go	shadowed err
+P89	svc/file_89.go	missing mutex unlock
+P90	svc/file_90.go	unchecked error from Close
+P91	svc/file_91.go	nil map write
+P92	svc/file_92.go	off-by-one in loop bound
+P93	svc/file_93.go	goroutine leak on cancel
+P94	svc/file_94.go	shadowed err
+P95	svc/file_95.go	missing mutex unlock

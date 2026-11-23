@@ -8,14 +8,16 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "skills" / "experiment" / "scripts"))
+sys.path.insert(0, str(ROOT / "plugins" / "experiment" / "skills" / "experiment" / "scripts"))
 import experiment as x  # noqa: E402
 
 FILLED = (ROOT / "tests" / "fixtures" / "filled.md").read_text(encoding="utf-8")
@@ -88,6 +90,14 @@ class Scaffold(Base):
         other = self.tmp / "elsewhere"
         shutil.copytree(self.exp, other)
         self.assertIn("layout", [f["check"] for f in x.check(other)])
+
+    def test_layout_relative_path_from_inside(self) -> None:
+        cwd = os.getcwd()
+        try:
+            os.chdir(self.exp)
+            self.assertNotIn("layout", [f["check"] for f in x.check(Path("."))])
+        finally:
+            os.chdir(cwd)
 
 
 class Freeze(Base):
@@ -294,6 +304,81 @@ class Close(Base):
         self.assertIn("Status: closed", self.doc.read_text(encoding="utf-8"))
         self.assertEqual(self.log()[0], 2)
         self.assertEqual(self.checks(), [])
+
+
+class Exposure(Base):
+    def setUp(self) -> None:
+        super().setUp()
+        self.fill()
+        (self.exp / "runs" / "0001").mkdir(parents=True)
+
+    def log_raw(self, transcript: str) -> None:
+        (self.exp / "runs" / "0001" / "transcript.jsonl").write_text(transcript)
+        args = ["log", str(self.exp), "--arm", "control", "--commit", "2a05dca",
+                "--raw", "runs/0001/transcript.jsonl"]
+        for k, v in FIXED.items():
+            args += ["--set", f"{k}={v}"]
+        self.assertEqual(run(*args)[0], 0)
+
+    def test_transcript_that_read_the_key(self) -> None:
+        self.log_raw('{"tool_use": {"name": "Read", "input": {"file_path": "../eval/keys/go-svc.tsv"}}}')
+        self.assertEqual(self.checks(), ["key-exposure"])
+
+    def test_clean_transcript(self) -> None:
+        self.log_raw('{"tool_use": {"name": "Read", "input": {"file_path": "main.go"}}}')
+        self.assertEqual(self.checks(), [])
+
+
+class Hooks(Base):
+    def event(self, tool: str, **inp: object) -> dict:
+        return {"tool_name": tool, "tool_input": inp, "cwd": str(self.tmp)}
+
+    def test_guard_denies_ledger_edits(self) -> None:
+        self.fill()
+        self.log()
+        ledger = str(self.exp / "ledger.jsonl")
+        self.assertIn("append-only", x.guard(self.event("Edit", file_path=ledger,
+                                                        old_string="a", new_string="b")))
+        self.assertIn("append-only", x.guard(self.event("Write", file_path=ledger, content="")))
+
+    def test_guard_denies_status_edits_only(self) -> None:
+        self.fill()
+        doc = str(self.doc)
+        self.assertIn("Status", x.guard(self.event("Edit", file_path=doc,
+                                                   old_string="Status: draft",
+                                                   new_string="Status: running")))
+        self.assertEqual(x.guard(self.event("Edit", file_path=doc,
+                                            old_string="- Order: interleaved",
+                                            new_string="- Order: randomized")), "")
+        self.assertIn("Frozen at", x.guard(self.event(
+            "MultiEdit", file_path=doc,
+            edits=[{"old_string": "Frozen at: <YYYY-MM-DD HH:MM UTC, time of the first run>",
+                    "new_string": "Frozen at: 2026-11-08 01:00 UTC"}])))
+
+    def test_guard_ignores_files_outside_experiments(self) -> None:
+        other = self.tmp / "ledger.jsonl"
+        self.assertEqual(x.guard(self.event("Write", file_path=str(other), content="")), "")
+
+    def test_session_context_lists_open_experiments(self) -> None:
+        self.fill()
+        self.log(**{"harness commit": "b78f478"})
+        ctx = x.session_context(self.tmp)
+        self.assertIn("experiments/2026-11-08-checklist-ablation: running, 1 finding(s)", ctx)
+        self.assertIn("fixed-mismatch", ctx)
+
+    def test_session_context_silent_without_experiments(self) -> None:
+        self.assertEqual(x.session_context(self.tmp / "nowhere"), "")
+
+    def test_hook_entry_point_emits_deny_json(self) -> None:
+        self.fill()
+        self.log()
+        stdin = io.StringIO(json.dumps(self.event(
+            "Write", file_path=str(self.exp / "ledger.jsonl"), content="")))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), unittest.mock.patch("sys.stdin", stdin):
+            self.assertEqual(x.main(["hook", "guard"]), 0)
+        decision = json.loads(out.getvalue())["hookSpecificOutput"]
+        self.assertEqual(decision["permissionDecision"], "deny")
 
 
 class Template(unittest.TestCase):

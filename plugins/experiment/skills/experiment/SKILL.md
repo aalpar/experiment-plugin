@@ -41,6 +41,11 @@ Before any analysis, comparison or new run on an existing experiment, read its
 your memory of an earlier session is not the definition; the file is. Report the
 findings before continuing.
 
+Two hooks back this. At startup, resume, `/clear` and compaction, open
+experiments and their findings are added to context. Write and Edit calls on
+`ledger.jsonl`, or on the `Status` and `Frozen at` lines, are denied: use the
+script instead.
+
 ## Operations
 
 ### `new`: design consultation
@@ -90,8 +95,9 @@ score <exp> --run <N> --scorer <version|hand:who> [--key <version>] --value <nam
 ```
 
 A rescore is a new record; earlier scores stay, because decisions were made on
-them. A new scorer or key version mid-experiment: edit section 3, `amend`, rescore
-every run, then revisit every figure `check` reports as `result-stale`.
+them. A new scorer version mid-experiment: edit sections 3 and 5, `amend`, rescore
+every run, then revisit every figure `check` reports as `result-stale`. A new key
+version is a new experiment; `amend` refuses it.
 
 ### `result`
 
@@ -108,8 +114,9 @@ After freeze, sections 1-7 change only by editing and then:
 amend <exp> --what <text> --data-seen yes|no --runs <affected> --comparable <with>
 ```
 
-The script refuses when the question, population, key or primary measure moved:
-that is a new experiment, so revert the edit and run `new`. When the user asks to
+The script refuses when the question, the selection rule or fixture table, the
+Key line, or the primary measure's name or definition moved (its instrument may
+change by amendment): that is a new experiment, so revert the edit and run `new`. When the user asks to
 "fix the scorer", "add these to the key", "use day 14", "try press as the
 outcome" or "widen the matching", say whether it is an amendment or a new
 experiment **before** doing it. Never widen a rule the user chose without asking.

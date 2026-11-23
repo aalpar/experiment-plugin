@@ -21,6 +21,7 @@ or `clean`. `--json` gives `{"experiment", "findings": [{"check", "where", "mess
 | `fixed-unknown` | a run recorded a field section 3 no longer holds fixed (removed by an amendment) | say whether the amendment makes the run comparable |
 | `instrument-mismatch` | a run was scored, but never under section 3's scorer or key version | rescore it |
 | `raw-missing` | a run's `--raw` file is gone | restore it |
+| `key-exposure` | a run's raw output (a transcript, a report) mentions the section 4 key path | the run may have read the key; log raw transcripts so this can be checked |
 | `result-runs` | a section 8 row cites no runs, unreadable runs, or runs not in the ledger | fix the row |
 | `result-pooled` | a row's runs differ in held-fixed values | split the figure by value |
 | `result-claim` | a row says "same section-3 values" but its runs differ from section 3 | correct the row |

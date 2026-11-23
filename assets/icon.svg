@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1f2a37"/>
+  <!-- Erlenmeyer flask: neck, shoulders, base -->
+  <path d="M206 96 H306 M222 96 V212 L128 392 Q118 416 144 416 H368 Q394 416 384 392 L290 212 V96"
+        fill="none" stroke="#f3f4f6" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- contents up to a fixed level -->
+  <path d="M175 304 H337 L376 384 Q386 405 362 405 H150 Q126 405 136 384 Z" fill="#5eead4"/>
+  <!-- graduation marks on the neck -->
+  <path d="M248 136 H272 M248 170 H272" stroke="#f3f4f6" stroke-width="12" stroke-linecap="round"/>
+</svg>

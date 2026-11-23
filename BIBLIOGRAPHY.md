@@ -1,7 +1,7 @@
 # Bibliography
 
-Texts on experiment design behind `skills/experiment/templates/EXPERIMENT.md`. Each note says
-what the text is used for here; F-numbers refer to `crosscheck-drift-report.local.md`.
+Texts on experiment design behind `plugins/experiment/skills/experiment/templates/EXPERIMENT.md`. Each note says
+what the text is used for here; section numbers refer to the template.
 
 ## Design of experiments
 
@@ -16,8 +16,8 @@ what the text is used for here; F-numbers refer to `crosscheck-drift-report.loca
   2019. Standard reference for factorial designs, blocking and sample size.
 - Shadish, W. R., Cook, T. D., and Campbell, D. T. *Experimental and
   Quasi-Experimental Designs for Generalized Causal Inference*. Houghton
-  Mifflin, 2002. Threats to validity, including instrumentation change (F3b,
-  F7) and the gap between the population sampled and the one claimed (section 2).
+  Mifflin, 2002. Threats to validity, including instrumentation change (section
+  5) and the gap between the population sampled and the one claimed (section 2).
 - Cohen, J. *Statistical Power Analysis for the Behavioral Sciences*. 2nd ed.
   Lawrence Erlbaum, 1988. Runs per arm fixed in advance from a target effect
   size (section 6).
@@ -44,21 +44,21 @@ what the text is used for here; F-numbers refer to `crosscheck-drift-report.loca
 - Simmons, J. P., Nelson, L. D., and Simonsohn, U. "False-Positive Psychology:
   Undisclosed Flexibility in Data Collection and Analysis Allows Presenting
   Anything as Significant." *Psychological Science* 22(11), 2011, 1359–1366.
-  Choosing the measure, the stopping rule or the subset after the fact (F3, F6).
+  Choosing the measure, the stopping rule or the subset after the fact (sections 5 and 7).
 - Gelman, A., and Loken, E. "The Statistical Crisis in Science." *American
   Scientist* 102(6), 2014, 460–465. The garden of forking paths: bias without
   conscious fishing, when the analysis would have been different on different
   data.
 - Kerr, N. L. "HARKing: Hypothesizing After the Results Are Known."
   *Personality and Social Psychology Review* 2(3), 1998, 196–217. A question
-  rewritten to fit the result (F2; the goal trajectories in the report).
+  rewritten to fit the result (section 1).
 - Steegen, S., Tuerlinckx, F., Gelman, A., and Vanpaemel, W. "Increasing
   Transparency Through a Multiverse Analysis." *Perspectives on Psychological
   Science* 11(5), 2016, 702–712. Reports every defensible analysis instead of
   a chosen one.
 - Rosenthal, R. *Experimenter Effects in Behavioral Research*.
   Appleton-Century-Crofts, 1966. Unblinded measurement by the person who
-  wrote the intervention (F6 hand counts).
+  wrote the intervention (section 5, the coder).
 - Ioannidis, J. P. A. "Why Most Published Research Findings Are False." *PLoS
   Medicine* 2(8), 2005, e124. Small samples, small effects and flexible
   designs combined.
@@ -81,11 +81,11 @@ what the text is used for here; F-numbers refer to `crosscheck-drift-report.loca
   it takes to separate two systems.
 - Cawley, G. C., and Talbot, N. L. C. "On Over-fitting in Model Selection and
   Subsequent Selection Bias in Performance Evaluation." *JMLR* 11, 2010,
-  2079–2107. Selecting on the evaluation set biases the estimate (F1, F2).
+  2079–2107. Selecting on the evaluation set biases the estimate (section 4).
 - Kaufman, S., Rosset, S., Perlich, C., and Stitelman, O. "Leakage in Data
   Mining: Formulation, Detection, and Avoidance." *ACM Transactions on
   Knowledge Discovery from Data* 6(4), 2012, article 15. Information from the
-  target reaching the model (F8).
+  target reaching the model (section 6, isolation).
 - Kapoor, S., and Narayanan, A. "Leakage and the Reproducibility Crisis in
   Machine-Learning-Based Science." *Patterns* 4(9), 2023, 100804. Leakage
   taxonomy, and model info sheets as a pre-declared checklist.

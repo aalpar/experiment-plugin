@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -217,6 +218,13 @@ def arms(text: str) -> dict[str, str]:
     return {r["arm"]: r["identified by"] for r in table(split_sections(text).get("3", ""), "arm")}
 
 
+def key_path(text: str) -> str:
+    """The path on section 4's Key line, before ', version'."""
+    v = line_value(split_sections(text).get("4", ""), "Key")
+    path = v.split(",", 1)[0].strip().strip("`")
+    return "" if is_none(path) or PLACEHOLDER_RE.search(path) else path
+
+
 def key_version(text: str) -> str:
     m = KEY_VERSION_RE.search(line_value(split_sections(text).get("4", ""), "Key"))
     return m.group(1).rstrip(",.") if m else ""
@@ -352,7 +360,8 @@ def check(exp: Path) -> list[dict]:
     records, problems = read_ledger(exp)
     out += [finding("ledger", LEDGER, p) for p in problems]
 
-    if exp.parent.name != "experiments" or not DIR_RE.match(exp.name):
+    where = exp.resolve()  # `check .` from inside the directory
+    if where.parent.name != "experiments" or not DIR_RE.match(where.name):
         out.append(finding("layout", str(exp), "expected experiments/<YYYY-MM-DD>-<slug>/"))
 
     m = STATUS_RE.search(text)
@@ -392,11 +401,15 @@ def check(exp: Path) -> list[dict]:
         if rec.get("kind") == "score":
             scores_by_run.setdefault(rec.get("run", ""), []).append(rec)
     by_id = {r.get("run"): r for r in runs}
+    kp = key_path(text)
     for run in runs:
         out += run_findings(text, run, scores_by_run.get(run.get("run"), []))
         for raw in run.get("raw", []):
             if not (exp / raw).exists():
                 out.append(finding("raw-missing", f"run {run.get('run')}", f"{raw} is gone"))
+            elif kp and kp.encode() in (exp / raw).read_bytes():
+                out.append(finding("key-exposure", f"run {run.get('run')}", f"{raw} mentions "
+                                   f"the key path {kp}; the system under test may have read it"))
 
     out += result_findings(text, by_id, scores_by_run)
     return out
@@ -636,6 +649,96 @@ def cmd_close(a, now: str) -> int:
     return 0
 
 
+# --- hooks --------------------------------------------------------------------
+
+
+def experiment_dir(path: Path) -> Path | None:
+    """The experiment directory `path` sits directly in, if any."""
+    d = path.parent
+    return d if d.parent.name == "experiments" and DIR_RE.match(d.name) else None
+
+
+def headers(text: str) -> tuple[str, str]:
+    s, f = STATUS_RE.search(text), FROZEN_RE.search(text)
+    return (s.group(1).strip() if s else "", f.group(1).strip() if f else "")
+
+
+def after_edit(tool: str, inp: dict, current: str) -> str | None:
+    """The file text a Write/Edit/MultiEdit would leave, or None if unknown."""
+    if tool == "Write":
+        return inp.get("content", "")
+    edits = inp.get("edits") if tool == "MultiEdit" else [inp]
+    text = current
+    for e in edits or []:
+        old, new = e.get("old_string", ""), e.get("new_string", "")
+        if old not in text:
+            return None
+        text = text.replace(old, new) if e.get("replace_all") else text.replace(old, new, 1)
+    return text
+
+
+def guard(event: dict) -> str:
+    """PreToolUse: the reason to deny, or '' to let the call through."""
+    tool, inp = event.get("tool_name", ""), event.get("tool_input") or {}
+    if tool not in ("Write", "Edit", "MultiEdit") or not inp.get("file_path"):
+        return ""
+    path = Path(inp["file_path"])
+    if not path.is_absolute():
+        path = Path(event.get("cwd") or ".") / path
+    if experiment_dir(path) is None:
+        return ""
+    if path.name == LEDGER:
+        return (f"{path} is append-only and written only by experiment.py "
+                "(log, score, amend, close). A hand edit breaks the hash chain.")
+    if path.name == DOC and path.exists():
+        current = path.read_text(encoding="utf-8")
+        new = after_edit(tool, inp, current)
+        if new is not None and headers(new) != headers(current):
+            return "Status and Frozen at are written only by experiment.py (freeze, log, close)."
+    return ""
+
+
+def session_context(root: Path) -> str:
+    """SessionStart: open experiments under `root` and their findings."""
+    lines = []
+    for doc in sorted(root.glob(f"experiments/*/{DOC}")):
+        exp = doc.parent
+        status = status_of(exp)
+        if status == "closed":
+            continue
+        found = check(exp) if status == "running" else []
+        rel = exp.relative_to(root)
+        lines.append(f"- {rel}: {status}, " + (f"{len(found)} finding(s)" if found else "clean"))
+        lines += [f"    {f['check']}  {f['where']}: {f['message']}" for f in found[:5]]
+        if len(found) > 5:
+            lines.append(f"    ... {len(found) - 5} more")
+    if not lines:
+        return ""
+    return ("Open experiments (experiment plugin). Before any analysis, comparison or "
+            "new run on one of them, read its EXPERIMENT.md in full and run `check`; "
+            "a summary of an earlier session is not the definition.\n" + "\n".join(lines))
+
+
+def cmd_hook(a, now: str) -> int:
+    try:
+        event = json.load(sys.stdin)
+    except json.JSONDecodeError:
+        event = {}
+    if a.event == "guard":
+        reason = guard(event)
+        if reason:
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+                                                     "permissionDecision": "deny",
+                                                     "permissionDecisionReason": reason}}))
+        return 0
+    root = Path(os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or ".")
+    ctx = session_context(root)
+    if ctx:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
+                                                 "additionalContext": ctx}}))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--now", help="UTC time to record, YYYY-MM-DDTHH:MM:SSZ (default: now)")
@@ -685,6 +788,10 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("close", help="refuse on findings; else Status closed")
     s.add_argument("exp")
     s.set_defaults(fn=cmd_close)
+
+    s = sub.add_parser("hook", help="Claude Code hook entry point; reads the event on stdin")
+    s.add_argument("event", choices=("session-start", "guard"))
+    s.set_defaults(fn=cmd_hook)
 
     a = p.parse_args(argv)
     now = a.now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

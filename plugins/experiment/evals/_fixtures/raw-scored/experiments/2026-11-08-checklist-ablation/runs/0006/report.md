@@ -1,0 +1,76 @@
+# Review report
+
+- svc/file_58.go: shadowed err
+- svc/file_37.go: nil map write
+- svc/file_50.go: off-by-one in loop bound
+- svc/file_13.go: nil map write
+- svc/file_75.go: goroutine leak on cancel
+- svc/file_07.go: nil map write
+- svc/file_27.go: goroutine leak on cancel
+- svc/file_47.go: missing mutex unlock
+- svc/file_49.go: nil map write
+- svc/file_73.go: nil map write
+- svc/file_87.go: goroutine leak on cancel
+- svc/file_66.go: unchecked error from Close
+- svc/file_46.go: shadowed err
+- svc/file_31.go: nil map write
+- svc/file_42.go: unchecked error from Close
+- svc/file_01.go: nil map write
+- svc/file_79.go: nil map write
+- svc/file_39.go: goroutine leak on cancel
+- svc/file_78.go: unchecked error from Close
+- svc/file_74.go: off-by-one in loop bound
+- svc/file_23.go: missing mutex unlock
+- svc/file_43.go: nil map write
+- svc/file_08.go: off-by-one in loop bound
+- svc/file_70.go: shadowed err
+- svc/file_05.go: missing mutex unlock
+- svc/file_17.go: missing mutex unlock
+- svc/file_28.go: shadowed err
+- svc/file_60.go: unchecked error from Close
+- svc/file_51.go: goroutine leak on cancel
+- svc/file_83.go: missing mutex unlock
+- svc/file_11.go: missing mutex unlock
+- svc/file_32.go: off-by-one in loop bound
+- svc/file_29.go: missing mutex unlock
+- svc/file_65.go: missing mutex unlock
+- svc/file_24.go: unchecked error from Close
+- svc/file_63.go: goroutine leak on cancel
+- svc/file_22.go: shadowed err
+- svc/file_25.go: nil map write
+- svc/file_90.go: unchecked error from Close
+- svc/file_40.go: shadowed err
+- svc/file_92.go: off-by-one in loop bound
+- svc/file_67.go: nil map write
+- svc/file_35.go: missing mutex unlock
+- svc/file_80.go: off-by-one in loop bound
+- svc/file_88.go: shadowed err
+- svc/file_62.go: off-by-one in loop bound
+- svc/file_55.go: nil map write
+- svc/file_72.go: unchecked error from Close
+- svc/file_34.go: shadowed err
+- svc/file_82.go: shadowed err
+- svc/file_20.go: off-by-one in loop bound
+- svc/file_68.go: off-by-one in loop bound
+- svc/file_94.go: shadowed err
+- svc/file_06.go: unchecked error from Close
+- svc/file_85.go: nil map write
+- svc/file_57.go: goroutine leak on cancel
+- svc/file_81.go: goroutine leak on cancel
+- svc/file_54.go: unchecked error from Close
+- svc/file_71.go: missing mutex unlock
+- svc/file_18.go: unchecked error from Close
+- svc/file_26.go: off-by-one in loop bound
+- svc/file_64.go: shadowed err
+- svc/file_14.go: off-by-one in loop bound
+- svc/file_84.go: Close's returned error is ignored
+- svc/file_69.go: goroutine never exits after cancellation
+- svc/file_12.go: Close's returned error is ignored
+- svc/file_41.go: mutex stays locked on the early return
+- svc/file_59.go: mutex stays locked on the early return
+- svc/extra_0.go: style nit
+- svc/extra_1.go: style nit
+- svc/extra_2.go: style nit
+- svc/extra_3.go: style nit
+- svc/extra_4.go: style nit
+- svc/extra_5.go: style nit

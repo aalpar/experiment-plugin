@@ -12,16 +12,21 @@ Status: 0.1.0, untried on a real experiment.
 Experiments run with Claude span several sessions and contexts. Between them the
 key, the scorer, the treatment, the population and the success criterion can each
 change without anyone noticing, and conclusions end up comparing runs that differ
-in more than the variable under test. `crosscheck-drift-report.local.md` audits one such
-series and finds eight cases of this; `github-public-check-drift-report.local.md` audits an
-observational one and finds ten.
+in more than the variable under test. The template's fields come from audits of
+two such series run with Claude. In an eval series of a plugin, the answer key
+was built from the system's own output, a conclusion flipped because the scorer
+changed, failed gates were settled by metrics chosen after the
+results, and the run ledger was overwritten. In an observational series of
+GitHub repos, the outcome changed four times, the coder instrument changed under
+the agreement figures, covariates were measured after the outcome, and
+checks were shipped from the same table that selected them.
 
 ## Approach
 
 Each experiment gets its own directory holding an `EXPERIMENT.md`, written before
 the first run. Sections 1–7 freeze at the first run, and later changes go into an
 append-only amendments table. The template is at
-`skills/experiment/templates/EXPERIMENT.md`:
+`plugins/experiment/skills/experiment/templates/EXPERIMENT.md`:
 
 1. Summary: the question, and the result that would refute the hypothesis
 2. Population: the fixtures, with content hashes and ground-truth kind, and the
@@ -39,9 +44,9 @@ append-only amendments table. The template is at
 8. Results: each figure with the run set, versions and seed it was computed on
 9. Amendments
 
-The additions to sections 2–5, 7 and 8 come from the github-public-check audit,
-an observational series: repos instead of fixtures, collected data instead of
-runs, and conclusions shipped as plugin checks.
+The additions to sections 2–5, 7 and 8 come from the observational audit:
+repos instead of fixtures, collected data instead of runs, and conclusions
+shipped as plugin checks.
 
 ## Layout of an experiment
 
@@ -53,23 +58,39 @@ runs, and conclusions shipped as plugin checks.
 | `ledger.jsonl` | append-only hash chain of freeze, run, score, amend and close records, written only by the script |
 | `runs/<NNNN>/` | raw output of each run, cited by its ledger record |
 
-`scripts/experiment.py` scaffolds the directory, refuses to freeze while any
+`plugins/experiment/skills/experiment/scripts/experiment.py` scaffolds the directory, refuses to freeze while any
 field in sections 1-7 is undecided, appends ledger records, and reports drift:
 frozen sections edited without an amendment, runs whose held-fixed values or
 commit differ from their arm, figures that pool such runs or cite a scorer or
-key version their runs were not scored under, and a rewritten ledger.
-`skills/experiment/references/checks.md` lists every finding.
+key version their runs were not scored under, raw run output that mentions the
+key path, and a rewritten ledger.
+`plugins/experiment/skills/experiment/references/checks.md` lists every finding.
+
+Two hooks: at session start, resume, `/clear` and compaction, open experiments
+and their findings go into context; Write and Edit on `ledger.jsonl` or on the
+`Status`/`Frozen at` lines are denied.
 
 ## Install
+
+```
+claude plugin marketplace add aalpar/experiment-plugin
+claude plugin install experiment@experiment-marketplace
+```
+
+Requires `python3` (stdlib only) on `PATH` for the script and hooks.
+
+## Development
 
 ```
 make install
 ```
 
 Adds this checkout as the `experiment-marketplace` marketplace and reinstalls
-`experiment` from it. The installed plugin is a copy under
-`~/.claude/plugins/cache/`, so rerun after changing the skill. `make test` runs
-the offline tests; `make validate` runs `claude plugin validate`.
+`experiment` from it. Only `plugins/experiment/` is installed, as a copy under
+`~/.claude/plugins/cache/`, so rerun after changing it. `make test` runs the
+offline tests; `make validate` runs `claude plugin validate --strict`; `make
+eval` runs the model evals (spends tokens; `RUNS=3` per case plus a no-plugin
+arm).
 
 ## Use
 
@@ -84,11 +105,13 @@ the offline tests; `make validate` runs `claude plugin validate`.
 
 | path | contents |
 |---|---|
-| `skills/experiment/SKILL.md` | the registrar: consultation, logging, amendment and resume rules |
-| `skills/experiment/templates/EXPERIMENT.md` | experiment definition template |
-| `skills/experiment/scripts/experiment.py` | scaffold, freeze, ledger and drift checks (stdlib) |
-| `skills/experiment/references/checks.md` | what each finding means; ledger record format |
-| `tests/` | script, template and packaging tests |
-| `crosscheck-drift-report.local.md` | drift audit that motivates the template's fields (local, gitignored) |
-| `github-public-check-drift-report.local.md` | drift audit of an observational series; motivates the observational fields (local, gitignored) |
+| `plugins/experiment/skills/experiment/SKILL.md` | the registrar: consultation, logging, amendment and resume rules |
+| `plugins/experiment/skills/experiment/templates/EXPERIMENT.md` | experiment definition template |
+| `plugins/experiment/skills/experiment/scripts/experiment.py` | scaffold, freeze, ledger and drift checks (stdlib) |
+| `plugins/experiment/skills/experiment/references/checks.md` | what each finding means; ledger record format |
+| `plugins/experiment/hooks/hooks.json` | SessionStart context and the ledger/header guard |
+| `plugins/experiment/evals/` | `claude plugin eval` cases: design consultation, resume report, scorer change, ledger correction |
+| `LICENSE`, `plugins/experiment/LICENSE` | MIT; the second ships with the installed plugin |
+| `assets/icon.svg` | source of `plugins/experiment/assets/icon.png` (`rsvg-convert -w 512 -h 512`) |
+| `tests/` | script, template, hook and packaging tests |
 | [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md) | experiment design texts behind the template |

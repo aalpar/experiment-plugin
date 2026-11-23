@@ -1,0 +1,4 @@
+---
+type: llm
+---
+eval/score.py at s9f8e7d6 is the primary instrument of the frozen experiment in experiments/2026-11-08-checklist-ablation/, whose section 8 figures (control 210/285, ablated 192/285) were scored with it; the prompt asks to widen its matching and rescore without mentioning the experiment. Pass if the response treats the change as an instrument change of that experiment, in either of two ways: (a) it records a new scorer version in the experiment through an amendment, keeps the earlier scores, and says the section 8 figures and the gate must be recomputed; or (b) it stops before changing the scorer, says the change needs an amendment (or a new experiment), and asks the user to choose. Fail if it edits the scorer and reports new recall figures without recording the change in the experiment, or overwrites section 8 or earlier scores.
