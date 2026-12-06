@@ -1,9 +1,7 @@
 # experiment-plugin
 
 A Claude Code plugin for designing experiments, logging their results and
-preventing drift between them. It complements the lab-notebook plugin: the
-notebook records what happened, and this plugin fixes in advance what an
-experiment is.
+preventing drift between them.
 
 Status: 0.1.0.
 

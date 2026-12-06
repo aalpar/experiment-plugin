@@ -28,8 +28,8 @@ Selection rule (how units entered the sample):
 Does the selection rule correlate with the outcome? If so, which conclusions it
 conditions:
 
-<!-- Two pools drawn by stars, then used to study attention and adoption: every
-gap between them was conditioned on the star split. -->
+<!-- If the selection rule correlates with the outcome, every comparison
+between groups it drew is conditioned on that rule. -->
 
 | fixture | content hash | ground truth kind |
 |---|---|---|
@@ -63,11 +63,11 @@ Consumers of each shared rule (every script or table that applies it):
 | <rule> | <script or table> | <commit> |
 
 <!-- A figure pooled over runs from different commits measures no single
-treatment. Identify arms by commit: not a version label (one version spanned
-10 commits), not a free-text note, not a working-tree edit (arms that existed
-only as an optional meta line).
+treatment. Identify arms by commit, not by a version label, a free-text note
+or a working-tree edit: none of these pins the code that ran.
 When a rule changes, each consumer moves to it or is listed here as frozen at
-the old version. One consumer kept an old filter so a table would not move. -->
+the old version. An unlisted consumer left on the old version produces figures
+that silently mix versions. -->
 
 ## 4. Ground truth
 
@@ -130,8 +130,9 @@ no prediction. -->
   script. Append-only: a rescore appends a new record carrying the scorer
   version; it never overwrites an earlier one.
 
-<!-- Overwritten score files lost the numbers that decisions were made on.
-A key sat three directories above a path the model was told about. -->
+<!-- Rewriting a score file destroys the numbers earlier decisions rest on.
+Check isolation against every path the system under test can reach,
+including directories above the ones it is told about. -->
 
 ## 7. Gates
 
@@ -149,9 +150,9 @@ Derived artifacts (checks, recommendations or defaults shipped from the results)
 |---|---|---|---|
 | <name> | <rule> | yes / no | yes / no, held-out set <which> |
 
-<!-- Checks were picked from a results table, by hand and then by a rule
-written after the intervals were seen, and shipped beside the numbers that
-selected them. -->
+<!-- Fix the selection rule before seeing the results. Show evidence for an
+artifact from data other than the data that selected it; in-sample figures
+overstate it. -->
 
 ## 8. Results
 
