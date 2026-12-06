@@ -22,7 +22,7 @@ validate: ## Marketplace and plugin manifests, skill, hooks (claude plugin valid
 
 eval: ## Model evals in plugins/experiment/evals: spends tokens (RUNS=$(RUNS), plus a no-plugin arm)
 	$(CLAUDE) plugin eval plugins/experiment --runs $(RUNS) --scaffold --trust-plugin \
-	  --no-publish --allow-tools Bash Edit Write
+	  --no-publish --judge-model claude-sonnet-5-5 --allow-tools Bash Edit Write
 
 install: clean ## Reinstall from this checkout (the installed copy is a cache, not a link)
 	$(CLAUDE) plugin marketplace add "$(CURDIR)" >/dev/null 2>&1 || $(CLAUDE) plugin marketplace update experiment-marketplace
