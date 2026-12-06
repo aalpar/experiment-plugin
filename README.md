@@ -9,10 +9,10 @@ Status: 0.1.0.
 
 ## The problem
 
-Experiments run with Claude span several sessions and context windows. Across
-them the key, the scorer, the treatment, the population and the success criterion
-can each change unnoticed, and conclusions end up comparing runs that differ in
-more than the variable under test.
+Experiments run with Claude span several sessions and context windows. Between
+them, five things can change unnoticed: the key, the scorer, the treatment, the
+population and the success criterion. Conclusions then compare runs that differ
+in more than the variable under test.
 
 The plugin's template comes from audits of two such series. In an eval series of
 a plugin, the answer key came from the system's own output, a conclusion flipped
