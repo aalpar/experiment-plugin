@@ -5,21 +5,23 @@ preventing drift between them. It complements the lab-notebook plugin: the
 notebook records what happened, and this plugin fixes in advance what an
 experiment is.
 
-Status: 0.1.0, untried on a real experiment.
+Status: 0.1.0.
 
 ## The problem
 
-Experiments run with Claude span several sessions and contexts. Between them the
-key, the scorer, the treatment, the population and the success criterion can each
-change without anyone noticing, and conclusions end up comparing runs that differ
-in more than the variable under test. The template's fields come from audits of
-two such series run with Claude. In an eval series of a plugin, the answer key
-was built from the system's own output, a conclusion flipped because the scorer
-changed, failed gates were settled by metrics chosen after the
-results, and the run ledger was overwritten. In an observational series of
-GitHub repos, the outcome changed four times, the coder instrument changed under
-the agreement figures, covariates were measured after the outcome, and
-checks were shipped from the same table that selected them.
+Experiments run with Claude span several sessions and context windows. Across
+them the key, the scorer, the treatment, the population and the success criterion
+can each change unnoticed, and conclusions end up comparing runs that differ in
+more than the variable under test.
+
+The plugin's template comes from audits of two such series. In an eval series of
+a plugin, the answer key came from the system's own output, a conclusion flipped
+because the scorer changed, metrics chosen after the results settled two failed
+gates, and rewrites of the run ledger destroyed the originals. In an
+observational series of GitHub repos, the outcome changed four times, the coder
+instrument changed under the agreement figures, covariates measured after the
+outcome were labelled prior, and the shipped checks carried the in-sample figures
+that selected them.
 
 ## Approach
 
