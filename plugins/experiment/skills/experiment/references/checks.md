@@ -25,6 +25,7 @@ or `clean`. `--json` gives `{"experiment", "findings": [{"check", "where", "mess
 | `result-runs` | a section 8 row cites no runs, unreadable runs, or runs not in the ledger | fix the row |
 | `result-pooled` | a row's runs differ in held-fixed values | split the figure by value |
 | `result-claim` | a row says "same section-3 values" but its runs differ from section 3 | correct the row |
+| `result-incomplete` | for some arm, a row cites fewer runs belonging to it than section 6's runs per arm | run the missing runs; until then the figure decides no gate |
 | `result-unversioned` | a row has no key or scorer version (`n/a` is an answer) | fill it |
 | `result-instrument` | a cited run has no score under the row's key or scorer version | rescore, or correct the row |
 | `result-stale` | the row's key or scorer version is no longer section 3's | recompute, or record in Amendments why it stands |

@@ -123,8 +123,9 @@ experiment **before** doing it. Never widen a rule the user chose without asking
 
 ### Gates
 
-Apply section 7's disposition as written. A metric chosen after a gate failed is
-a new experiment, not a pass. If the user overrides, record it with `amend`,
+Apply section 7's disposition as written, on section 6's full sample only: with
+fewer runs per arm, say the gate is undecided. A metric chosen after a gate
+failed is a new experiment, not a pass. If the user overrides, record it with `amend`,
 `--data-seen yes`.
 
 ### `check`

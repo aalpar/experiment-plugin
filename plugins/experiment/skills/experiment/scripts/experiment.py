@@ -351,6 +351,13 @@ def run_findings(text: str, run: dict, scores: list[dict]) -> list[dict]:
     return out
 
 
+def in_arm(text: str, run: dict) -> bool:
+    """The run's arm, commit and held-fixed values match section 3. Scoring and
+    extra recorded fields don't decide membership."""
+    return not any(f["check"] in ("unknown-arm", "commit-mismatch", "fixed-missing",
+                                  "fixed-mismatch") for f in run_findings(text, run, []))
+
+
 def check(exp: Path) -> list[dict]:
     out: list[dict] = []
     doc = exp / DOC
@@ -417,7 +424,9 @@ def check(exp: Path) -> list[dict]:
 
 def result_findings(text: str, by_id: dict, scores_by_run: dict) -> list[dict]:
     out = []
-    fixed = held_fixed(text)
+    fixed, arm_table = held_fixed(text), arms(text)
+    m = re.match(r"\d+", line_value(split_sections(text).get("6", ""), "Runs per arm"))
+    planned = int(m.group()) if m else 0
     for row in table(split_sections(text).get("8", ""), "figure"):
         where = f"result '{row.get('figure', '')}'"
         try:
@@ -441,6 +450,12 @@ def result_findings(text: str, by_id: dict, scores_by_run: dict) -> list[dict]:
         if row.get("same section-3 values?", "").lower().startswith("yes") and off:
             out.append(finding("result-claim", where, f"says same section-3 values, but runs "
                                f"{off} differ from section 3"))
+        if planned:
+            for arm in sorted({r.get("arm") for r in cited if r.get("arm") in arm_table}):
+                n = sum(1 for r in cited if r.get("arm") == arm and in_arm(text, r))
+                if n < planned:
+                    out.append(finding("result-incomplete", where, f"arm '{arm}': {n} of the "
+                                       f"{planned} runs section 6 fixes; not a gate verdict"))
         for col, attr in (("key version", "key"), ("scorer version", "scorer")):
             v = row.get(col, "")
             if is_none(v):
