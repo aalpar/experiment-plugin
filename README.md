@@ -14,15 +14,6 @@ them, five things can change unnoticed: the key, the scorer, the treatment, the
 population and the success criterion. Conclusions then compare runs that differ
 in more than the variable under test.
 
-The plugin's template comes from audits of two such series. In an eval series of
-a plugin, the answer key came from the system's own output, a conclusion flipped
-because the scorer changed, metrics chosen after the results settled two failed
-gates, and rewrites of the run ledger destroyed the originals. In an
-observational series of GitHub repos, the outcome changed four times, the coder
-instrument changed under the agreement figures, covariates measured after the
-outcome were labelled prior, and the shipped checks carried the in-sample figures
-that selected them.
-
 ## Approach
 
 Each experiment gets its own directory holding an `EXPERIMENT.md`, written before
@@ -45,10 +36,6 @@ append-only amendments table. The template is at
    and the rule for any artifact shipped from the results
 8. Results: each figure with the run set, versions and seed it was computed on
 9. Amendments
-
-The additions to sections 2–5, 7 and 8 come from the observational audit:
-repos instead of fixtures, collected data instead of runs, and conclusions
-shipped as plugin checks.
 
 ## Layout of an experiment
 
