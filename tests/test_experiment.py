@@ -237,6 +237,7 @@ class Results(Base):
     def setUp(self) -> None:
         super().setUp()
         self.fill()
+        self.edit("Runs per arm: 3", "Runs per arm: 1")
         self.log()
         self.log(arm="ablated", commit="8ff9649")
         self.score(1)
@@ -281,10 +282,39 @@ class Results(Base):
         self.assertEqual(self.checks(), [])
 
 
+class Incomplete(Base):
+    """Two planned runs per arm; run 0005 is off-design and belongs to no arm."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.fill()
+        self.edit("Runs per arm: 3", "Runs per arm: 2")
+        self.log()
+        self.log(arm="ablated", commit="8ff9649")
+        self.log()
+        self.log(arm="ablated", commit="8ff9649")
+        self.log(**{"harness commit": "b78f478"})
+        for rid in range(1, 6):
+            self.score(rid)
+
+    def test_full_sample_is_clean(self) -> None:
+        self.add_result("0001-0004")
+        self.assertEqual(self.checks(), ["fixed-mismatch"])
+
+    def test_fewer_runs_than_planned(self) -> None:
+        self.add_result("0001, 0002, 0004")
+        self.assertEqual(self.checks(), ["fixed-mismatch", "result-incomplete"])
+
+    def test_off_design_run_does_not_fill_the_arm(self) -> None:
+        self.add_result("0001, 0005, 0002, 0004")
+        self.assertIn("result-incomplete", self.checks())
+
+
 class Close(Base):
     def setUp(self) -> None:
         super().setUp()
         self.fill()
+        self.edit("Runs per arm: 3", "Runs per arm: 1")
         self.log()
         self.score(1)
 
