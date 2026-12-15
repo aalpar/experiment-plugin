@@ -7,7 +7,7 @@
     "email": "aaron.alpar@gmail.com"
   },
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "experiment",
     "eval",

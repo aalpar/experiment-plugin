@@ -99,6 +99,6 @@ arm).
 | `plugins/experiment/hooks/hooks.json` | SessionStart context and the ledger/header guard |
 | `plugins/experiment/evals/` | `claude plugin eval` cases: design consultation, resume report, scorer change, ledger correction |
 | `LICENSE`, `plugins/experiment/LICENSE` | MIT; the second ships with the installed plugin |
-| `assets/icon.svg` | source of `plugins/experiment/assets/icon.png` (`rsvg-convert -w 512 -h 512`) |
+| `assets/icon.svg` | source of `plugins/experiment/.claude-plugin/icon.png` (`rsvg-convert -w 512 -h 512`) |
 | `tests/` | script, template, hook and packaging tests |
 | [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md) | experiment design texts behind the template |

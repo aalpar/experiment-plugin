@@ -2,7 +2,7 @@
 name: experiment
 description: Use when designing an experiment, eval, ablation or A/B comparison, logging or scoring its runs, reporting a figure from it, or resuming one in a later session. Trigger on "design an experiment", "set up an eval", "compare the arms", "log this run", "rescore", "is this comparison valid", "what did the experiment find", on any mid-experiment change to the scorer, key, fixtures, filter or outcome ("fix the scorer", "widen the matching", "use day 14 instead"), and whenever work touches a directory under experiments/<date>-<slug>/.
 argument-hint: "[new <question> | log | score | result | amend | check | close]"
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(git rev-parse:*), Bash(git log:*), Bash(cp:*), Bash(mkdir:*), Bash(python3:*)
+allowed-tools: Read, Edit(./experiments/**), Grep, Glob, Bash(git rev-parse:*), Bash(git log:*), Bash(cp:*), Bash(mkdir:*), Bash(python3:*)
 ---
 
 # Experiment
